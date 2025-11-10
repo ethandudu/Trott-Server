@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'password' => bcrypt('password'),
+            'api_token' => bin2hex(random_bytes(60)),
         ]);
 
         Device::factory()->create([

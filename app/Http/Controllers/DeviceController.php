@@ -2,21 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\setPositionRequest;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Models\Device;
 use App\Models\Positions;
 
-class DeviceController extends Controller
+class DeviceController extends UserController
 {
-    public function setPosition(Request $request): \Illuminate\Http\JsonResponse
+    public function getStatus(Request $request): JsonResponse
     {
         $validatedData = $request->validate([
-            'latitude' => 'required|numeric',
-            'longitude' => 'required|numeric',
             'device_id' => 'required|integer',
         ]);
+    }
 
-        $device = Device::find($validatedData['device_id']);
+    public function setPosition(setPositionRequest $request): JsonResponse
+    {
+        $validatedData = $request->validated();
+
+        $device = Device::find($validatedData->device_id);
         if (!$device) {
             return response()->json(['error' => 'Device not found', 'status' => 'error'], 404);
         }
@@ -24,9 +29,9 @@ class DeviceController extends Controller
 
         //store the position in the table named "positions"
         Positions::create([
-            'latitude' => $validatedData['latitude'],
-            'longitude' => $validatedData['longitude'],
-            'device_id' => $validatedData['device_id'],
+            'latitude' => $validatedData->latitude,
+            'longitude' => $validatedData->longitude,
+            'device_id' => $validatedData->device_id,
             'datetime' => now(),
         ]);
 
