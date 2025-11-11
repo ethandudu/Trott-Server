@@ -18,9 +18,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        "name", "email", "password", "api_token"
     ];
 
     /**
@@ -30,8 +28,7 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
-        'api_token',
-        'remember_token'
+        'api_token'
     ];
 
     /**

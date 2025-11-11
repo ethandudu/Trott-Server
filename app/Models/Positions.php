@@ -9,10 +9,7 @@ class Positions extends Model
 {
     public $timestamps = false;
     protected $fillable = [
-        'device_id',
-        'latitude',
-        'longitude',
-        'datetime',
+        "device_id", "latitude", "longitude", "datetime"
     ];
 
     public function device(): BelongsTo

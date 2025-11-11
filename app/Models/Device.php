@@ -10,7 +10,7 @@ class Device extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'name'
+        "name", "owner_id", "status"
     ];
 
     public function user(): BelongsTo

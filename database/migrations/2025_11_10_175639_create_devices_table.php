@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->integer('owner_id');
-            $table->boolean('active')->default(true);
+            $table->string('status')->default("active");
             $table->timestamps();
         });
     }
